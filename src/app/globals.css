@@ -42,6 +42,26 @@ body {
   font-family: var(--font-serif);
 }
 
+/* House grade: every photograph is pulled into the deep forest green /
+   warm cream / champagne gold palette — blues are muted toward green,
+   highlights warmed toward gold. Paired with .house-veil overlays. */
+.house-img {
+  filter: saturate(0.78) sepia(0.22) hue-rotate(-10deg) contrast(1.06)
+    brightness(0.94);
+}
+.house-veil {
+  background:
+    linear-gradient(
+      to top,
+      rgba(6, 35, 27, 0.88),
+      rgba(11, 46, 37, 0.28) 45%,
+      rgba(198, 161, 91, 0.1)
+    ),
+    linear-gradient(115deg, rgba(11, 46, 37, 0.35), rgba(198, 161, 91, 0.08));
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
 @keyframes kenburns {
   from {
     transform: scale(1) translateY(0);

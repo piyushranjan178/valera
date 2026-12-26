@@ -49,14 +49,23 @@ type View =
   | { name: "together" }
   | { name: "profile" };
 
+/* Every image is matched to its subject and graded to the house palette
+   (deep forest green / warm cream / champagne gold) via .house-img. */
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2400&auto=format&fit=crop";
+  "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2400&auto=format&fit=crop"; // twin towers at dusk, golden skyline
 const STORY_IMGS = {
-  yoga: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1400&auto=format&fit=crop",
-  ganga: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1400&auto=format&fit=crop",
-  family: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1400&auto=format&fit=crop",
-  coffee: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400&auto=format&fit=crop",
-  land: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1800&auto=format&fit=crop",
+  yoga: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1400&auto=format&fit=crop", // stillness at dawn
+  ganga: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1400&auto=format&fit=crop", // boat on still river water at dawn
+  family: "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1400&auto=format&fit=crop", // family holding hands at sunset
+  coffee: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1400&auto=format&fit=crop", // coffee, poured slowly
+  land: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1800&auto=format&fit=crop", // golden land at sunset
+};
+const ROOM_IMGS = {
+  inventory:
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop", // dark glass towers
+  roi: "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1400&auto=format&fit=crop", // residences with balconies
+  together:
+    "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1400&auto=format&fit=crop", // families together
 };
 
 export default function Page() {
@@ -359,7 +368,7 @@ function Home(p: {
           <img
             src={HERO_IMG}
             alt=""
-            className="kenburns h-full w-full object-cover opacity-45"
+            className="house-img kenburns h-full w-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/80 via-forest-900/55 to-forest-950" />
         </div>
@@ -523,10 +532,11 @@ function Chapter({
       }`}
     >
       <Reveal className={flip ? "lg:order-2" : ""}>
-        <div className="relative overflow-hidden border border-gold-500/25">
+        <div className="relative overflow-hidden border border-gold-500/40 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] outline outline-1 outline-offset-8 outline-gold-500/20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={img} alt={alt} loading="lazy" className="h-72 w-full object-cover sm:h-96" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-transparent to-transparent" />
+          <img src={img} alt={alt} loading="lazy" className="house-img h-72 w-full object-cover sm:h-96" />
+          <div className="house-veil absolute inset-0" />
+          <p className="absolute bottom-4 left-5 text-[10px] uppercase tracking-[0.34em] text-cream-100/85">{alt}</p>
         </div>
       </Reveal>
       <Reveal delay={120} className={flip ? "lg:order-1" : ""}>
@@ -711,7 +721,7 @@ function FoundingMember({ onEnter }: { onEnter: () => void }) {
   return (
     <section className="relative w-full overflow-hidden px-4 py-20 sm:px-6 lg:py-28">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={STORY_IMGS.land} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+      <img src={STORY_IMGS.land} alt="" loading="lazy" className="house-img absolute inset-0 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 bg-gradient-to-b from-forest-950 via-forest-900/85 to-forest-950" />
       <div className="relative mx-auto w-full max-w-4xl text-center">
         <Reveal>
@@ -747,16 +757,22 @@ function InsidePreview(p: {
 }) {
   const cards = [
     {
+      img: ROOM_IMGS.inventory,
+      alt: "Dark glass towers rising at dusk",
       title: "Private Inventory",
       body: "Residences and land we hold as authorised channel partners — with costing, satellite views and 3D walkarounds.",
       fn: p.onInventory,
     },
     {
+      img: ROOM_IMGS.roi,
+      alt: "Residences with deep green balconies",
       title: "ROI Lab",
       body: "What it truly costs to own: EMI, cash flow, liquidity, break-even — and which bank treats you best.",
       fn: p.onRoi,
     },
     {
+      img: ROOM_IMGS.together,
+      alt: "Families together at sunset",
       title: "Buy Together",
       body: "Families who arrive together negotiate together. Group strength, developer discounts, shared in the open.",
       fn: p.onTogether,
@@ -784,12 +800,19 @@ function InsidePreview(p: {
             <Reveal key={c.title} delay={i * 120}>
               <button
                 onClick={c.fn}
-                className="group h-full w-full border border-gold-500/40 bg-cream-100 p-8 text-left shadow-[0_18px_50px_-24px_rgba(11,46,37,0.45)] transition hover:-translate-y-1"
+                className="group h-full w-full overflow-hidden border border-gold-500/40 bg-cream-100 text-left shadow-[0_18px_50px_-24px_rgba(11,46,37,0.45)] transition hover:-translate-y-1"
               >
+                <span className="relative block overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.img} alt={c.alt} loading="lazy" className="house-img h-44 w-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                  <span className="house-veil absolute inset-0" />
+                </span>
+                <span className="block p-8">
                 <h3 className="font-display text-2xl">{c.title}</h3>
                 <p className="mt-3 leading-relaxed text-forest-900/80">{c.body}</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-600">
                   {p.member ? "Open" : "Enter to open"} <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+                </span>
                 </span>
               </button>
             </Reveal>
@@ -928,8 +951,8 @@ function InventoryView(p: {
               >
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.name} loading="lazy" className="h-60 w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-transparent to-transparent" />
+                  <img src={item.image} alt={item.name} loading="lazy" className="house-img h-64 w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  <div className="house-veil absolute inset-0" />
                   <span className="absolute left-4 top-4 bg-forest-950/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.24em] text-gold-300">
                     {item.kind === "plot" ? "Land" : "Luxury Residence"}
                   </span>
@@ -940,15 +963,21 @@ function InventoryView(p: {
                   >
                     <Bookmark size={17} fill={p.saved.includes(item.id) ? "#e6c98a" : "none"} />
                   </button>
-                  <p className="font-display absolute bottom-4 left-4 right-4 text-xl italic text-cream-50">
-                    {item.tagline}
-                  </p>
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <p className="text-[10px] uppercase tracking-[0.3em] text-gold-300">{item.imageCaption}</p>
+                    <p className="font-display mt-1 text-xl italic text-cream-50">{item.tagline}</p>
+                  </div>
                 </div>
                 <div className="p-6">
                   <h2 className="font-display text-[28px] leading-tight text-cream-50">{item.name}</h2>
                   <p className="mt-1.5 flex items-center gap-1.5 text-sm text-cream-200/75">
-                    <MapPin size={14} className="text-gold-400" /> {item.location} · {item.config} · {item.sizeLabel}
+                    <MapPin size={14} className="text-gold-400" /> {item.location}
                   </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {[item.config, item.sizeLabel, item.possession].map((pill) => (
+                      <span key={pill} className="border border-gold-500/35 bg-forest-950/60 px-3 py-1.5 text-[11px] tracking-wide text-cream-100/90">{pill}</span>
+                    ))}
+                  </div>
                   <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-gold-500/20 pt-5">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.28em] text-cream-200/60">Indicative</p>
@@ -1005,7 +1034,7 @@ function DetailView(p: {
         </button>
         <div className="relative mt-6 overflow-hidden border border-gold-500/25">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.image} alt={item.name} className="h-[320px] w-full object-cover sm:h-[440px]" />
+          <img src={item.image} alt={item.name} className="house-img h-[320px] w-full object-cover sm:h-[440px]" />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/25 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-9">
             <p className="text-[11px] uppercase tracking-[0.4em] text-gold-300">
@@ -1402,7 +1431,7 @@ function BuyTogether(p: { groups: string[]; onToggle: (id: string) => void }) {
               <article key={item.id} className="overflow-hidden border border-gold-500/25 bg-forest-900/70">
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.name} loading="lazy" className="h-44 w-full object-cover" />
+                  <img src={item.image} alt={item.name} loading="lazy" className="house-img h-44 w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 to-transparent" />
                   <h2 className="font-display absolute bottom-4 left-5 right-5 text-[26px] text-cream-50">{item.name}</h2>
                 </div>

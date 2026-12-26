@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "The House of Luxmi & Raadha",
     type: "website",
     images: [
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
     ],
   },
   twitter: {
