@@ -62,8 +62,8 @@ const STORY_IMGS = {
 };
 const ROOM_IMGS = {
   inventory:
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop", // dark glass towers
-  roi: "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1400&auto=format&fit=crop", // residences with balconies
+    "https://www.m3mhome.in/img/Banner/b3.webp", // dark glass towers
+  roi: "https://prateekgroup.com/wp-content/uploads/2026/05/Prateek-Canary-%E2%80%93-Sector-150-Noida-2.webp", // residences with balconies
   together:
     "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1400&auto=format&fit=crop", // families together
 };
@@ -951,7 +951,7 @@ function InventoryView(p: {
               >
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.name} loading="lazy" className="house-img h-64 w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  <img src={item.image} alt={item.name} loading="lazy" style={{objectPosition:item.name.includes("Trump")?"left center":"center"}} className="house-img h-64 w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                   <div className="house-veil absolute inset-0" />
                   <span className="absolute left-4 top-4 bg-forest-950/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.24em] text-gold-300">
                     {item.kind === "plot" ? "Land" : "Luxury Residence"}
@@ -1034,7 +1034,7 @@ function DetailView(p: {
         </button>
         <div className="relative mt-6 overflow-hidden border border-gold-500/25">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={item.image} alt={item.name} className="house-img h-[320px] w-full object-cover sm:h-[440px]" />
+          <img src={item.image} alt={item.name} style={{objectPosition:item.name.includes("Trump")?"left center":"center"}} className="house-img h-[320px] w-full object-cover sm:h-[440px]" />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/25 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-9">
             <p className="text-[11px] uppercase tracking-[0.4em] text-gold-300">
@@ -1431,7 +1431,7 @@ function BuyTogether(p: { groups: string[]; onToggle: (id: string) => void }) {
               <article key={item.id} className="overflow-hidden border border-gold-500/25 bg-forest-900/70">
                 <div className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt={item.name} loading="lazy" className="house-img h-44 w-full object-cover" />
+                  <img src={item.image} alt={item.name} loading="lazy" style={{objectPosition:item.name.includes("Trump")?"left center":"center"}} className="house-img h-44 w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 to-transparent" />
                   <h2 className="font-display absolute bottom-4 left-5 right-5 text-[26px] text-cream-50">{item.name}</h2>
                 </div>

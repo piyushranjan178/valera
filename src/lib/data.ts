@@ -41,7 +41,7 @@ export const INVENTORY: Inventory[] = [
     paymentPlan: "30% booking · 20% superstructure · 50% possession",
     // Twin dark-glass towers at dusk — matched to a sky residence, house-graded.
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop",
+      "https://www.m3mhome.in/img/Banner/b3.webp",
     imageCaption: "Twin towers at dusk · artistic impression",
     lat: 28.545,
     lng: 77.325,
@@ -67,7 +67,7 @@ export const INVENTORY: Inventory[] = [
     paymentPlan: "Developer-linked plan, confirmed on enquiry",
     // Residential towers with deep-green balconies — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1600&auto=format&fit=crop",
+      "https://prateekgroup.com/wp-content/uploads/2026/05/Prateek-Canary-%E2%80%93-Sector-150-Noida-2.webp",
     imageCaption: "Residences over greens · artistic impression",
     lat: 28.425,
     lng: 77.455,
@@ -93,7 +93,7 @@ export const INVENTORY: Inventory[] = [
     paymentPlan: "Confirmed on enquiry",
     // Green plotted land, rows running to the horizon — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1600&auto=format&fit=crop",
+      "https://venlakh.com/wp-content/uploads/2026/08/venlakh-why-us-aerial-property-background.png",
     imageCaption: "Green plotted land · representative view",
     lat: 28.435,
     lng: 77.445,
@@ -119,7 +119,7 @@ export const INVENTORY: Inventory[] = [
     paymentPlan: "Confirmed on enquiry",
     // Aerial green land rolling to the horizon — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1600&auto=format&fit=crop",
+      "https://www.newgenhomes.in/wp-content/uploads/2026/03/sr-gardenia-master-plan-hduda-approved-layout-gokul-road-hubli.webp",
     imageCaption: "Land from above · representative view",
     lat: 28.438,
     lng: 77.438,
