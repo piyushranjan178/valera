@@ -1,21 +1,5 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.*
-
-# Next.js build outputs
-/.next/
-/out/
-/build
+node_modules/
+.next/
+out/
+.env*.local
 next-env.d.ts
-*.tsbuildinfo
-
-# Local SQLite database (auto-seeded on startup)
-/data/*.db
-/data/*.db-shm
-/data/*.db-wal
-
-# Environment & OS files
-.env*
-.DS_Store
-Thumbs.db
