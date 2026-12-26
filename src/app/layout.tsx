@@ -1,120 +1,60 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { ValeraMotionProvider } from "@/components/MotionPrimitives";
-import { HouseConciergeWidget } from "@/components/HouseConciergeWidget";
-import { StructuredData } from "@/components/StructuredData";
-import { BRAND } from "@/lib/brand";
 
-const sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-});
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-serif",
-});
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BRAND.siteUrl),
-  title: `${BRAND.brandName} | Verified Plots & Land Across Noida, Jewar, Bihar & Uttarakhand`,
+  metadataBase: new URL("https://theholr.in"),
+  title: "The House of Luxmi & Raadha — LAND. LOVE. LEGACY.",
   description:
-    "Explore verified freehold plots, RERA parcels, farmland, and Noida Expressway commercial land by The House of Luxmi & Raadha. Transparent registry, road-width & ROI checks before you visit.",
-  alternates: {
-    canonical: BRAND.siteUrl,
-  },
-  manifest: "/manifest.json",
+    "Every great house begins with two names. Ours began in the land of yoga, with our ancestors Luxmi and Raadha. Land and luxury residences, held with prosperity and devotion. Come for coffee.",
+  keywords: [
+    "The House of Luxmi and Raadha",
+    "HOLR",
+    "luxury residences Noida",
+    "land investment",
+    "Trump Tower channel partner",
+  ],
   openGraph: {
-    url: BRAND.siteUrl,
-    title: `${BRAND.brandName} — ${BRAND.tagline}`,
+    title: "The House of Luxmi & Raadha",
     description:
-      "Verified residential plots, farmland, Jewar Airport plots, Noida Expressway land & Uttarakhand freehold parcels with clear hold-cost and break-even arithmetic.",
-    siteName: BRAND.brandName,
+      "LAND. LOVE. LEGACY. There is no pitch in our house — there is coffee, there is conversation.",
+    url: "https://theholr.in",
+    siteName: "The House of Luxmi & Raadha",
     type: "website",
-    locale: "en_IN",
     images: [
-      {
-        url: "/media/hero-sunrise-river-land-poster.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${BRAND.brandName} — Verified Land & Legacy Holdings`,
-      },
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND.brandName} | Land. Love. Legacy.`,
-    description: BRAND.quote,
-    images: ["/media/hero-sunrise-river-land-poster.jpg"],
+    title: "The House of Luxmi & Raadha",
+    description: "LAND. LOVE. LEGACY. Come for coffee.",
   },
-};
-
-const REAL_ESTATE_AGENT_LD = {
-  "@context": "https://schema.org",
-  "@type": ["RealEstateAgent", "LocalBusiness"],
-  name: BRAND.brandName,
-  alternateName: ["The HOLR", BRAND.shortName],
-  legalName: BRAND.legalName,
-  url: BRAND.siteUrl,
-  image: `${BRAND.siteUrl.replace(/\/$/, "")}/media/hero-sunrise-river-land-poster.jpg`,
-  description: `${BRAND.descriptor}. ${BRAND.quote}`,
-  slogan: BRAND.tagline,
-  email: BRAND.advisoryEmail,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "AG-51, Sector 144",
-    addressLocality: "Noida",
-    addressRegion: "UP",
-    postalCode: "201306",
-    addressCountry: "IN",
-  },
-  areaServed: [
-    "Noida",
-    "Jewar",
-    "Yamuna Expressway",
-    "Gurugram",
-    "Garhmukteshwar",
-    "Vrindavan",
-    "Bihar",
-    "Munger",
-    "Gaya Ji",
-    "Bodh Gaya",
-    "Uttarakhand",
-    "Dehradun",
-    "Rishikesh",
-    "Haridwar",
-    "Jim Corbett",
-    "Panchkula",
-    "Goa",
-  ],
+  icons: { icon: "/favicon.svg" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" className={`${sans.variable} ${serif.variable}`}>
-      <body className="relative min-h-screen bg-[#F7F3EA] text-[#172820] antialiased">
-        <StructuredData data={REAL_ESTATE_AGENT_LD} />
-        <ThemeProvider>
-          <ValeraMotionProvider>
-            <div className="relative z-10 flex min-h-screen flex-col">
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
-              <HouseConciergeWidget />
-            </div>
-          </ValeraMotionProvider>
-        </ThemeProvider>
-      </body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

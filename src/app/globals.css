@@ -1,312 +1,151 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
-:root {
-  --bg-primary: #f7f3ea;
-  --bg-card: #fcfaf6;
-  --bg-elevated: #efe8da;
-  --border-subtle: rgba(23, 40, 32, 0.14);
-  --accent-ink: #172820;
-  --accent-ink-deep: #101c16;
-  --accent-brass: #947347;
-  --accent-brass-soft: #c5a373;
-  --accent-burgundy: #172820;
-  --accent-oxblood: #101c16;
-  --accent-wine: #233b30;
-  --accent-gold: #947347;
-  --accent-champagne: #c5a373;
-  --text-primary: #172820;
-  --text-secondary: #4c5851;
-  --text-bronze: #745834;
-  --fin-positive: #17634b;
-  --fin-negative: #9b2c2c;
-  --fin-caution: #8c5a10;
-  --fin-neutral: #4b5563;
-  color-scheme: light;
+@theme {
+  --color-forest-950: #06231b;
+  --color-forest-900: #0b2e25;
+  --color-forest-800: #103a2f;
+  --color-forest-700: #17493a;
+  --color-cream-50: #fbf7ee;
+  --color-cream-100: #f6efe0;
+  --color-cream-200: #ede2cb;
+  --color-gold-300: #e6c98a;
+  --color-gold-400: #d9b56c;
+  --color-gold-500: #c6a15b;
+  --color-gold-600: #a98542;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
 }
 
-html[data-theme="dark"] {
-  --bg-primary: #101c16;
-  --bg-card: #172820;
-  --bg-elevated: #21362c;
-  --border-subtle: rgba(197, 163, 115, 0.22);
-  --text-primary: #f7f3ea;
-  --text-secondary: #d4cec2;
-  color-scheme: dark;
+html {
+  scroll-behavior: smooth;
 }
-
 html,
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-sans), "Plus Jakarta Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #06231b;
+  color: #fbf7ee;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
 }
-
-html[data-theme="light"] body {
-  background-color: #f7f3ea;
-  color: #172820;
+* {
+  box-sizing: border-box;
 }
-
-html[data-theme="dark"] body {
-  background-color: #101c16;
-  color: #f7f3ea;
+::selection {
+  background: #c6a15b;
+  color: #06231b;
 }
 
 .font-display {
-  font-family: var(--font-serif), "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+  font-family: var(--font-serif);
 }
 
-.num-tabular {
-  font-variant-numeric: tabular-nums;
+@keyframes kenburns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.14) translateY(-2%);
+  }
 }
-
-/* Muted Brass Primary & Ink Buttons */
-.lr-ink-btn {
-  background-color: #172820;
-  color: #fcfaf6 !important;
-  border: 1px solid #172820;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+.kenburns {
+  animation: kenburns 28s ease-in-out infinite alternate;
 }
-
-.lr-ink-btn:hover {
-  background-color: #21362c;
+@keyframes archdraw {
+  from {
+    stroke-dashoffset: 2400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
-
-.valera-gold-pill,
-.lr-brass-pill {
-  background-color: #947347;
-  border: 1px solid #82623a;
-  color: #fcfaf6 !important;
+.arch-path {
+  stroke-dasharray: 2400;
+  animation: archdraw 3.2s ease forwards;
 }
-
-.valera-gold-pill:hover,
-.lr-brass-pill:hover {
-  background-color: #82623a;
-}
-
-/* Editorial Dark Ink Surface */
-.lr-ink-band,
-.lr-burgundy-band,
-.valera-royal-band {
-  background-color: #172820;
-  background-image: linear-gradient(180deg, #172820 0%, #101c16 100%);
-  color: #fcfaf6;
-}
-
-html[data-theme="light"] .lr-ink-band .text-white,
-html[data-theme="light"] .lr-burgundy-band .text-white,
-html[data-theme="light"] .valera-royal-band .text-white {
-  color: #fcfaf6 !important;
-}
-
-/* Quiet Warm Paper / Porcelain Cards */
-.valera-surface,
-.lr-surface {
-  background: #fcfaf6;
-  border: 1px solid rgba(23, 40, 32, 0.13);
-  box-shadow: 0 8px 24px rgba(23, 40, 32, 0.04);
-}
-
-html[data-theme="dark"] .valera-surface,
-html[data-theme="dark"] .lr-surface {
-  background: #172820;
-  border: 1px solid rgba(197, 163, 115, 0.22);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-}
-
-/* Deep Forest Green & Champagne Gold Dark Mode harmony for editorial & finder pages */
-html[data-theme="dark"] .bg-\[\#F7F3EA\] {
-  background-color: #101c16 !important;
-}
-html[data-theme="dark"] .bg-\[\#FCFAF6\],
-html[data-theme="dark"] .bg-\[\#FCFAF6\]\/96,
-html[data-theme="dark"] .bg-\[\#FFFFFF\] {
-  background-color: #172820 !important;
-}
-html[data-theme="dark"] .bg-\[\#EFE8DA\],
-html[data-theme="dark"] .bg-\[\#EFE8DA\]\/60 {
-  background-color: #1e3329 !important;
-}
-html[data-theme="dark"] .text-\[\#172820\],
-html[data-theme="dark"] .text-\[\#172820\]\/85 {
-  color: #f7f3ea !important;
-}
-html[data-theme="dark"] .text-\[\#36453D\],
-html[data-theme="dark"] .text-\[\#4C5851\] {
-  color: #d4cec2 !important;
-}
-html[data-theme="dark"] .text-\[\#745834\] {
-  color: #e2c188 !important;
-}
-html[data-theme="dark"] .border-\[\#172820\]\/10,
-html[data-theme="dark"] .border-\[\#172820\]\/12,
-html[data-theme="dark"] .border-\[\#172820\]\/14,
-html[data-theme="dark"] .border-\[\#172820\]\/15,
-html[data-theme="dark"] .border-\[\#172820\]\/18,
-html[data-theme="dark"] .border-\[\#172820\]\/20 {
-  border-color: rgba(197, 163, 115, 0.24) !important;
-}
-html[data-theme="dark"] .lr-ink-btn {
-  background-color: #c5a373 !important;
-  color: #101c16 !important;
-  border-color: #c5a373 !important;
-}
-html[data-theme="dark"] .lr-ink-btn:hover {
-  background-color: #e2c188 !important;
-}
-html[data-theme="dark"] .bg-\[\#172820\] {
-  background-color: #213a2e;
-}
-
-/* Light-first compatibility rules for secondary analytical routes */
-html[data-theme="light"] .bg-\[\#15121A\],
-html[data-theme="light"] .bg-\[\#15121A\]\/80,
-html[data-theme="light"] .bg-\[\#15121A\]\/85,
-html[data-theme="light"] .bg-\[\#15121A\]\/95,
-html[data-theme="light"] .bg-\[\#1B1722\],
-html[data-theme="light"] .bg-\[\#050A08\],
-html[data-theme="light"] .bg-\[\#050A08\]\/95,
-html[data-theme="light"] .bg-\[\#050A08\]\/85,
-html[data-theme="light"] .bg-\[\#050A08\]\/80,
-html[data-theme="light"] .bg-\[\#060D0A\],
-html[data-theme="light"] .bg-\[\#070D0B\],
-html[data-theme="light"] .bg-\[\#091310\] {
-  background-color: #f7f3ea !important;
-}
-
-html[data-theme="light"] .bg-\[\#0A1411\],
-html[data-theme="light"] .bg-\[\#0D1714\],
-html[data-theme="light"] .bg-\[\#1C1724\] {
-  background-color: #fcfaf6 !important;
-}
-
-html[data-theme="light"] .text-white {
-  color: #172820 !important;
-}
-
-html[data-theme="light"] .text-zinc-100,
-html[data-theme="light"] .text-zinc-200 {
-  color: #172820 !important;
-}
-
-html[data-theme="light"] .text-zinc-300 {
-  color: #36453d !important;
-}
-
-html[data-theme="light"] .text-zinc-400,
-html[data-theme="light"] .text-zinc-500 {
-  color: #4c5851 !important;
-}
-
-html[data-theme="light"] .text-emerald-400,
-html[data-theme="light"] .text-emerald-300,
-html[data-theme="light"] .text-emerald-200 {
-  color: #17634b !important;
-}
-
-html[data-theme="light"] .text-\[\#E6CA82\],
-html[data-theme="light"] .text-\[\#D9B664\],
-html[data-theme="light"] .text-\[\#DDBD81\],
-html[data-theme="light"] .text-\[\#E2C188\] {
-  color: #745834 !important;
-}
-
-html[data-theme="light"] .border-white\/10,
-html[data-theme="light"] .border-white\/15,
-html[data-theme="light"] .border-white\/20,
-html[data-theme="light"] .border-white\/25 {
-  border-color: rgba(23, 40, 32, 0.14) !important;
-}
-
-html[data-theme="light"] .bg-\[\#310D19\] .text-white,
-html[data-theme="light"] .bg-\[\#172820\] .text-white,
-html[data-theme="light"] .private-solid-dark {
-  color: #fcfaf6 !important;
-}
-
-/* Subtle live aerial Ken Burns motion (honors reduced motion automatically via rule below) */
-@keyframes lrKenBurns {
+@keyframes dust {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.5;
   }
   100% {
-    transform: scale(1.075) translate3d(-1.2%, -0.8%, 0);
+    transform: translateY(-46vh) translateX(4vw);
+    opacity: 0;
   }
 }
-
-.lr-kenburns-active {
-  animation: lrKenBurns 9s ease-in-out infinite alternate;
-  will-change: transform;
+.dust {
+  animation: dust linear infinite;
 }
-
-/* Accessible keyboard focus ring */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #947347;
-  outline-offset: 2px;
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+  to {
+    background-position: 200% center;
+  }
 }
-
-/* Respect reduced motion preferences strictly */
+.gold-shimmer {
+  background: linear-gradient(
+    100deg,
+    #c6a15b 20%,
+    #f3dfae 40%,
+    #c6a15b 60%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .kenburns,
+  .dust,
+  .marquee-track,
+  .gold-shimmer,
+  .arch-path {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
-
-/* Print stylesheet for 1-page briefs and ROI printouts */
-@media print {
-  header,
-  footer,
-  nav,
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    color: #172820 !important;
-  }
+input[type="range"] {
+  accent-color: #c6a15b;
 }
-
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 115, 71, 0.55);
-  border-radius: 999px;
-}
-
-/* Leaflet map harmonization */
 .leaflet-container {
-  isolation: isolate;
-  z-index: 1;
-  background: #172820 !important;
-  font-family: inherit !important;
-}
-.valera-popup .leaflet-popup-content-wrapper {
-  background: #fcfaf6 !important;
-  color: #172820 !important;
-  border: 1px solid rgba(23, 40, 32, 0.2) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 18px 42px rgba(23, 40, 32, 0.18) !important;
-  padding: 0 !important;
-}
-.valera-popup .leaflet-popup-content {
-  margin: 0 !important;
-  width: 280px !important;
+  background: #0b2e25;
+  font-family: var(--font-sans);
 }
