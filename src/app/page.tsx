@@ -848,7 +848,7 @@ function Closing(p: { onCoffee: () => void; onEnter: () => void }) {
 }
 
 /* ---------------- Inventory ---------------- */
-const FILTERS = ["All", "Noida", "Gurugram", "Jewar", "Land / Plots", "Luxury Residences"] as const;
+const FILTERS = ["All", "Vrindavan", "Noida", "Land & Plots", "Luxury Residences"] as const;
 
 function InventoryView(p: {
   saved: string[];
@@ -861,10 +861,8 @@ function InventoryView(p: {
   const [sort, setSort] = useState("featured");
   const items = useMemo(() => {
     let list = INVENTORY.filter((i) => {
-      if (filter === "Land / Plots") return i.kind === "plot";
-      if (filter === "Luxury Residences") return i.kind === "residence";
       if (filter === "All") return true;
-      return i.city === filter;
+      return i.theme.includes(filter);
     });
     if (query.trim()) {
       const q = query.toLowerCase();
@@ -932,9 +930,7 @@ function InventoryView(p: {
           <div className="mt-16 border border-gold-500/25 bg-forest-900/60 p-10 text-center">
             <p className="font-display text-2xl text-cream-50">Nothing here yet — and we will not pretend otherwise.</p>
             <p className="mx-auto mt-3 max-w-lg text-cream-100/80">
-              {filter === "Gurugram" || filter === "Jewar"
-                ? `Our ${filter} rooms are being prepared. Tell us what your family seeks and we will bring it to coffee.`
-                : "Try another search, or tell us what your family seeks."}
+"Try another search, or tell us what your family seeks."
             </p>
             <div className="mt-7">
               <GoldButton onClick={() => p.onEnquire(`${filter} enquiry`)}>
@@ -954,7 +950,7 @@ function InventoryView(p: {
                   <img src={item.image} alt={item.name} loading="lazy" style={{objectPosition:item.name.includes("Trump")?"left center":"center"}} className="house-img h-64 w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                   <div className="house-veil absolute inset-0" />
                   <span className="absolute left-4 top-4 bg-forest-950/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.24em] text-gold-300">
-                    {item.kind === "plot" ? "Land" : "Luxury Residence"}
+                    {item.theme}
                   </span>
                   <button
                     onClick={() => p.onToggleSaved(item.id)}
@@ -1038,7 +1034,7 @@ function DetailView(p: {
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/25 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-9">
             <p className="text-[11px] uppercase tracking-[0.4em] text-gold-300">
-              {item.kind === "plot" ? "Land" : "Luxury Residence"} · {item.location}
+              {item.theme} · {item.location}
             </p>
             <h1 className="font-display mt-2 text-4xl leading-tight text-cream-50 sm:text-6xl">{item.name}</h1>
             <p className="font-display mt-2 max-w-2xl text-xl italic text-cream-100/90">{item.tagline}</p>
