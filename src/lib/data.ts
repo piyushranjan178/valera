@@ -14,6 +14,7 @@ export type Inventory = {
   possession: string;
   paymentPlan: string;
   image: string;
+  imageCaption: string;
   lat: number;
   lng: number;
   baseCagr: number; // % indicative
@@ -38,8 +39,10 @@ export const INVENTORY: Inventory[] = [
     rera: "UPRERAPRJ794824/10/2025",
     possession: "July 2030",
     paymentPlan: "30% booking · 20% superstructure · 50% possession",
+    // Twin dark-glass towers at dusk — matched to a sky residence, house-graded.
     image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop",
+    imageCaption: "Twin towers at dusk · artistic impression",
     lat: 28.545,
     lng: 77.325,
     baseCagr: 11,
@@ -62,8 +65,10 @@ export const INVENTORY: Inventory[] = [
     rera: "UPRERAPRJ591510",
     possession: "As per developer schedule",
     paymentPlan: "Developer-linked plan, confirmed on enquiry",
+    // Residential towers with deep-green balconies — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1600&auto=format&fit=crop",
+    imageCaption: "Residences over greens · artistic impression",
     lat: 28.425,
     lng: 77.455,
     baseCagr: 10,
@@ -86,8 +91,10 @@ export const INVENTORY: Inventory[] = [
     rera: "Verify at booking",
     possession: "Ready / as per allotment",
     paymentPlan: "Confirmed on enquiry",
+    // Green plotted land, rows running to the horizon — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=1600&auto=format&fit=crop",
+    imageCaption: "Green plotted land · representative view",
     lat: 28.435,
     lng: 77.445,
     baseCagr: 12,
@@ -110,8 +117,10 @@ export const INVENTORY: Inventory[] = [
     rera: "Verify at booking",
     possession: "Ready / as per allotment",
     paymentPlan: "Confirmed on enquiry",
+    // Aerial green land rolling to the horizon — matched, house-graded.
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1600&auto=format&fit=crop",
+    imageCaption: "Land from above · representative view",
     lat: 28.438,
     lng: 77.438,
     baseCagr: 12,
