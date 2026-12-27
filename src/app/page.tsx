@@ -7,7 +7,10 @@ import {
   Bookmark,
   Calculator,
   Coffee,
+  Facebook,
   HandHeart,
+  Instagram,
+  Linkedin,
   Landmark,
   Lock,
   LogOut,
@@ -1871,6 +1874,24 @@ function Footer(p: { onCoffee: () => void; onEnter: () => void }) {
               Named for Luxmi, who taught us prosperity. For Raadha, who taught
               us devotion.
             </p>
+            <div className="mt-6 flex items-center gap-3">
+              {[
+                { href: "https://www.instagram.com/theholr", label: "Instagram", Icon: Instagram },
+                { href: "https://www.facebook.com/theholr.in/", label: "Facebook", Icon: Facebook },
+                { href: "https://www.linkedin.com/company/145558386", label: "LinkedIn", Icon: Linkedin },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-500/30 text-cream-100/85 transition hover:border-gold-400 hover:text-gold-300"
+                >
+                  <Icon size={17} />
+                </a>
+              ))}
+            </div>
           </div>
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-gold-400">Reach the House</p>
